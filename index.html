@@ -119,6 +119,21 @@ nav .wrap{display:flex;align-items:center;gap:28px;min-height:64px}
 .reveal{opacity:0;filter:blur(10px);transform:translateY(16px);transition:opacity 1s,filter 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;filter:none;transform:none}
 
+/* work */
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.work .card{aspect-ratio:1.15}
+.work .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;font-size:13px;color:var(--soft)}
+.work h3{font-size:clamp(30px,3.4vw,42px);margin:8px 0 12px}
+.work p{color:var(--soft);max-width:30em}
+.work .stat{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+.work .stat b{font:400 30px "Inter Tight",sans-serif;letter-spacing:-.03em}
+.work .stat span{font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.c5{background:linear-gradient(160deg,#eae6df 0%,#c9bfb0 55%,#9c8f7c 100%)}
+.c6{background:linear-gradient(160deg,#2f4a3c 0%,#1d3328 55%,#0f1f17 100%)}
+.botui{inset:16% 16% 16%;padding:0}
+.trade{inset:18% 14% 18%;background:#101a14}
+@media(max-width:860px){.works{grid-template-columns:minmax(0,1fr)}}
+
 /* process */
 .proc{padding:clamp(90px,11vw,150px) 0}
 .ptabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:10px}
@@ -175,6 +190,7 @@ footer{background:var(--dark);color:#fff;padding:clamp(70px,9vw,110px) 0 36px}
 footer small{color:#8f8d87;font-size:13px}
 .mail{display:block;font:400 clamp(34px,6.4vw,88px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.045em;text-decoration:none;margin:14px 0 clamp(50px,7vw,80px);overflow-wrap:anywhere}
 .mail:hover{color:#d9d7d0}
+.mail.tel{margin-top:-30px;color:#8f8d87}.mail.tel:hover{color:#fff}
 .fcols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:30px;border-top:1px solid #2e2e2c;padding-top:44px}
 .fcols p{color:#8f8d87;font-size:13px;margin-top:14px;max-width:22em}
 .fcols h4{font:500 14px Inter,sans-serif;margin:0 0 14px}
@@ -197,6 +213,7 @@ footer small{color:#8f8d87;font-size:13px}
     <a class="logo" href="#top"><svg width="28" height="28" aria-hidden="true"><use href="#ya"/></svg>TechVision</a>
     <div class="links">
       <a href="#services" data-i="n1">Қызметтер</a>
+      <a href="#work" data-i="n5">Жұмыстар</a>
       <a href="#process" data-i="n2">Жұмыс барысы</a>
       <a href="#why" data-i="n3">Неге біз</a>
       <a href="#faq" data-i="n4">Сұрақтар</a>
@@ -253,6 +270,16 @@ footer small{color:#8f8d87;font-size:13px}
   </div>
 </section>
 
+<section class="sec" id="work" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="lead reveal">
+      <h2 data-i="j_h">Жасаған жұмыстарымыз</h2>
+      <p data-i="j_p"></p>
+    </div>
+    <div class="works" id="works"></div>
+  </div>
+</section>
+
 <section class="proc" id="process">
   <div class="wrap">
     <div class="lead reveal">
@@ -291,9 +318,9 @@ footer small{color:#8f8d87;font-size:13px}
     </div>
     <div class="reveal">
       <div class="rows">
+        <a href="tel:+77075291507"><span><b>+7 707 529 15 07</b><small data-i="w2">Қоңырау шалу</small></span><span class="arrow" aria-hidden="true">→</span></a>
         <a href="https://www.instagram.com/techvision_ya/" target="_blank" rel="noopener"><span><b>Instagram</b><small data-i="w1">@techvision_ya</small></span><span class="arrow" aria-hidden="true">→</span></a>
         <a href="https://www.threads.net/@techvision_ya" target="_blank" rel="noopener"><span><b>Threads</b><small>@techvision_ya</small></span><span class="arrow" aria-hidden="true">→</span></a>
-        <a href="https://yermekbay.netlify.app" target="_blank" rel="noopener"><span><b data-i="w4">Портфолио</b><small>yermekbay.netlify.app</small></span><span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <form id="f" novalidate>
         <input type="hidden" name="Тіл" id="lng" value="kk">
@@ -321,6 +348,7 @@ footer small{color:#8f8d87;font-size:13px}
   <div class="wrap">
     <small data-i="fm">Жаңа жоба немесе жай ғана сұрақ</small>
     <a class="mail" href="mailto:yermekbay_a@inbox.ru">yermekbay_a@inbox.ru</a>
+    <a class="mail tel" href="tel:+77075291507">+7 707 529 15 07</a>
     <div class="fcols">
       <div>
         <a class="logo" href="#top"><svg width="26" height="26" aria-hidden="true" style="box-shadow:0 0 0 1px #3a3a38"><use href="#ya"/></svg>TechVision</a>
@@ -330,7 +358,7 @@ footer small{color:#8f8d87;font-size:13px}
       <div><h4 data-i="fc">Байланыс</h4><ul>
         <li><a href="https://www.instagram.com/techvision_ya/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://www.threads.net/@techvision_ya" target="_blank" rel="noopener">Threads</a></li>
-        <li><a href="https://yermekbay.netlify.app" target="_blank" rel="noopener" data-i="w4">Портфолио</a></li>
+        <li><a href="tel:+77075291507">+7 707 529 15 07</a></li>
       </ul></div>
     </div>
     <div class="copy">© 2026 TechVision</div>
@@ -340,7 +368,7 @@ footer small{color:#8f8d87;font-size:13px}
 <script>
 {
 const T={
-kk:{title:'TechVision IT шешімдері',n1:'Қызметтер',n2:'Жұмыс барысы',n3:'Неге біз',n4:'Сұрақтар',start:'Жоба бастау',
+kk:{title:'TechVision IT шешімдері',j_h:"Жасаған жұмыстарымыз",j_p:"Аяқталған екі жобамыз. Екеуі де жасанды интеллект нақты бизнес есебін шешеді.",n5:"Жұмыстар",done:"аяқталды",w2:"Қоңырау шалу",works:[["AI CRM Bot", "ИИ · CRM · Автоматтандыру", "ИИ негізінде жұмыс істейтін CRM жүйе. Клиенттермен байланысты автоматты жүргізеді, лидтерді өңдейді, хабарламаларға бірден әрі дәл жауап қайтарып, сату процесін жылдамдатады.", "−94%", "жауап уақыты"], ["AI Trade Sport", "ИИ · Аналитика · Спорт", "Спорттық статистиканы ИИ арқылы талдап, ықтималдықты есептейтін қосымша. Пайдаланушыға деректерге негізделген шешім қабылдауға және нәтижені болжауға көмектеседі.", "↑", "тұрақты дәлдік"]],n1:'Қызметтер',n2:'Жұмыс барысы',n3:'Неге біз',n4:'Сұрақтар',start:'Жоба бастау',
 h1:'Идеяңызды жұмыс істейтін өнімге айналдырамыз',hp:'TechVision — веб-сайттар, мобильді қосымшалар, CRM жүйелері және 1С бойынша IT шешімдер. Бизнесіңізге керек цифрлық құралды нөлден бастап іске қосуға дейін жасаймыз.',
 c1:'Тегін кеңес алу',c2:'Қызметтерді көру',mq:'Біз жұмыс істейтін технологиялар',
 stmt:'TechVision — бизнеске арналған жас IT команда. Біз веб-сайттарды, мобильді қосымшаларды, CRM жүйелері мен 1С шешімдерін жобалап, жасап, іске қосамыз. Талдау, дизайн және әзірлеу бір командада, сондықтан идеяңыз эскизден іске қосуға дейін жоғалмайды.',
@@ -350,7 +378,7 @@ more:'Талқылау',
 p_h:'Идеядан іске қосуға дейін',p_p:'Әр кезеңнің соңында нәтижені көрсетеміз. Сіз процесті бақылайсыз, біз техникалық жағын толық өз мойнымызға аламыз.',
 w_h:'Жас команда, заманауи тәсіл',w_p:'Біз жылдам, түсінікті тілде және ашық жұмыс істейміз. Техникалық терминдерсіз түсіндіреміз, баға мен мерзімді жұмыс басталмай тұрып жазбаша келісеміз. Клиенттеріңіздің көбі телефоннан кіреді, сондықтан мобильді нұсқадан бастаймыз.',
 f_h:'Жиі қойылатын сұрақтар',k_h:'Идеяңыз бар ма?',k_p:'Идеяңызды қысқаша жазыңыз. Сізге хабарласып, тегін кеңес беріп, шамамен баға мен мерзімді айтамыз.',
-w1:'@techvision_ya · директқа жазыңыз',w4:'Портфолио',l1:'Атыңыз',l2:'Телефон немесе Instagram',l3:'Не керек?',l4:'Идеяңызды қысқаша сипаттаңыз',
+w1:'@techvision_ya · директқа жазыңыз',l1:'Атыңыз',l2:'Телефон немесе Instagram',l3:'Не керек?',l4:'Идеяңызды қысқаша сипаттаңыз',
 ph1:'Мысалы, Айгерім',ph2:'Мысалы: дүкенге онлайн-тапсырыс қабылдайтын сайт керек',o1:'Веб-сайт немесе платформа',o2:'CRM жүйесі / 1С',o3:'Мобильді қосымша',o4:'Басқа IT жоба',
 send:'Өтінім жіберу',need:'Атыңыз бен байланыс дерегіңізді жазыңыз.',ok:n=>`Рақмет, ${n}! Пошта бағдарламаңызда хат дайын тұр, «Жіберу» батырмасын басыңыз.`,
 fm:'Жаңа жоба немесе жай ғана сұрақ',fc:'Байланыс',ft:'Веб-сайттар, мобильді қосымшалар, CRM жүйелері және 1С бойынша IT шешімдер.',
@@ -364,7 +392,7 @@ faq:[['Сайт жасауға қанша уақыт кетеді?','Қарап�
 ['1С-пен бұрыннан жұмыс істеймін, оны CRM-ге қосуға бола ма?','Иә. 1С пен CRM, сайт немесе қосымша арасында деректер алмасуын баптаймыз, сонда тапсырыстар мен қалдықтар автоматты түрде жаңарады.'],
 ['Жоба біткен соң қолдау бересіздер ме?','Иә. Іске қосқаннан кейін түзетулер, жаңартулар және жаңа мүмкіндіктер қосу бойынша қолдау көрсетеміз.'],
 ['Менде тек идея бар, техникалық тапсырма жоқ. Не істеймін?','Мәселе жоқ. Талдау кезеңінде техникалық тапсырманы бірге жазамыз.']]},
-ru:{title:'TechVision IT-решения',n1:'Услуги',n2:'Как работаем',n3:'Почему мы',n4:'Вопросы',start:'Начать проект',
+ru:{title:'TechVision IT-решения',j_h:"Наши работы",j_p:"Два завершённых проекта. Оба используют ИИ для решения реальных бизнес-задач.",n5:"Работы",done:"завершён",w2:"Позвонить",works:[["AI CRM Bot", "ИИ · CRM · Автоматизация", "CRM-система на основе ИИ. Автоматически ведёт общение с клиентами, обрабатывает лиды, мгновенно и точно отвечает на сообщения, ускоряя процесс продаж.", "−94%", "время ответа"], ["AI Trade Sport", "ИИ · Аналитика · Спорт", "Приложение анализирует спортивную статистику с помощью ИИ и рассчитывает вероятности. Помогает принимать решения на основе данных и прогнозировать результат.", "↑", "стабильная точность"]],n1:'Услуги',n2:'Как работаем',n3:'Почему мы',n4:'Вопросы',start:'Начать проект',
 h1:'Превращаем вашу идею в работающий продукт',hp:'TechVision — IT-решения: веб-сайты, мобильные приложения, CRM-системы и 1С. Создаём нужный бизнесу цифровой инструмент с нуля и до запуска.',
 c1:'Бесплатная консультация',c2:'Посмотреть услуги',mq:'Технологии, с которыми мы работаем',
 stmt:'TechVision — молодая IT-команда для бизнеса. Мы проектируем, разрабатываем и запускаем веб-сайты, мобильные приложения, CRM-системы и решения на 1С. Анализ, дизайн и разработка в одной команде, поэтому ваша идея не теряется на пути от эскиза до запуска.',
@@ -374,7 +402,7 @@ more:'Обсудить',
 p_h:'От идеи до запуска',p_p:'В конце каждого этапа показываем результат. Вы контролируете процесс, а техническую часть мы берём на себя полностью.',
 w_h:'Молодая команда, современный подход',w_p:'Работаем быстро, открыто и на понятном языке. Объясняем без сложных терминов, цену и сроки фиксируем письменно до начала работ. Большинство ваших клиентов заходят с телефона, поэтому начинаем с мобильной версии.',
 f_h:'Частые вопросы',k_h:'Есть идея?',k_p:'Коротко опишите идею. Мы свяжемся с вами, бесплатно проконсультируем и назовём примерную стоимость и сроки.',
-w1:'@techvision_ya · пишите в директ',w4:'Портфолио',l1:'Ваше имя',l2:'Телефон или Instagram',l3:'Что нужно?',l4:'Коротко опишите идею',
+w1:'@techvision_ya · пишите в директ',l1:'Ваше имя',l2:'Телефон или Instagram',l3:'Что нужно?',l4:'Коротко опишите идею',
 ph1:'Например, Айгерим',ph2:'Например: нужен сайт для онлайн-заказов магазина',o1:'Сайт или платформа',o2:'CRM-система / 1С',o3:'Мобильное приложение',o4:'Другой IT-проект',
 send:'Отправить заявку',need:'Укажите имя и контакт для связи.',ok:n=>`Спасибо, ${n}! Письмо готово в вашей почтовой программе, нажмите «Отправить».`,
 fm:'Новый проект или просто вопрос',fc:'Контакты',ft:'IT-решения: веб-сайты, мобильные приложения, CRM-системы и 1С.',
@@ -388,7 +416,7 @@ faq:[['Сколько времени занимает разработка са�
 ['Я уже работаю в 1С. Можно связать её с CRM?','Да. Настроим обмен данными между 1С и CRM, сайтом или приложением, чтобы заказы и остатки обновлялись автоматически.'],
 ['Вы поддерживаете проект после запуска?','Да. После запуска помогаем с исправлениями, обновлениями и добавлением новых функций.'],
 ['У меня только идея, без техзадания. Что делать?','Ничего страшного. На этапе анализа мы вместе составим техническое задание.']]},
-en:{title:'TechVision IT Solutions',n1:'Services',n2:'Process',n3:'Why us',n4:'FAQ',start:'Start a project',
+en:{title:'TechVision IT Solutions',j_h:"Our work",j_p:"Two completed projects. Both use AI to solve a real business problem.",n5:"Work",done:"completed",w2:"Call us",works:[["AI CRM Bot", "AI · CRM · Automation", "An AI-powered CRM system. It handles client communication automatically, processes leads and replies to messages instantly and accurately, speeding up sales.", "−94%", "response time"], ["AI Trade Sport", "AI · Analytics · Sports", "An app that uses AI to analyze sports statistics and calculate probabilities, helping users make data-driven decisions and forecast outcomes.", "↑", "stable accuracy"]],n1:'Services',n2:'Process',n3:'Why us',n4:'FAQ',start:'Start a project',
 h1:'We turn your idea into a working product',hp:'TechVision builds IT solutions: websites, mobile apps, CRM systems and 1C. We create the digital tool your business needs, from scratch to launch.',
 c1:'Get a free consultation',c2:'See services',mq:'Technologies we work with',
 stmt:'TechVision is a young IT team for business. We design, build and launch websites, mobile apps, CRM systems and 1C solutions. Discovery, design and development sit in one team, so your idea stays intact from first sketch to launch.',
@@ -398,7 +426,7 @@ more:'Discuss',
 p_h:'From idea to launch',p_p:'We show results at the end of every stage. You stay in control, and we take care of the technical side completely.',
 w_h:'A young team with a modern approach',w_p:'We work fast, openly and in plain language. No jargon, and price and timeline agreed in writing before work starts. Most of your clients come from a phone, so we start with mobile.',
 f_h:'Frequently asked questions',k_h:'Got an idea?',k_p:'Describe your idea in a few words. We’ll get back to you with a free consultation and a rough estimate of cost and timing.',
-w1:'@techvision_ya · send us a DM',w4:'Portfolio',l1:'Your name',l2:'Phone or Instagram',l3:'What do you need?',l4:'Briefly describe your idea',
+w1:'@techvision_ya · send us a DM',l1:'Your name',l2:'Phone or Instagram',l3:'What do you need?',l4:'Briefly describe your idea',
 ph1:'e.g. Aigerim',ph2:'e.g. a website that takes online orders for my shop',o1:'Website or platform',o2:'CRM system / 1C',o3:'Mobile app',o4:'Other IT project',
 send:'Send request',need:'Please enter your name and a way to contact you.',ok:n=>`Thank you, ${n}! The email is ready in your mail app, just press Send.`,
 fm:'A new project or just a question',fc:'Contact',ft:'IT solutions: websites, mobile apps, CRM systems and 1C.',
@@ -420,6 +448,10 @@ const art=[
  `<div class="card c2"><div class="light"></div><div class="frame"></div><div class="ui dash"><i style="left:0;top:0;bottom:0;width:24%;border-radius:8px 0 0 8px;background:#f3f2ee"></i><i style="left:30%;top:10%;width:34%;height:7%;background:#161616"></i><i style="left:30%;top:24%;width:30%;height:24%;background:#5c8a62;border-radius:5px"></i><i style="left:64%;top:24%;width:30%;height:24%;border-radius:5px"></i><i style="left:30%;top:54%;width:64%;height:12%;border-radius:5px"></i><i style="left:30%;top:72%;width:64%;height:12%;border-radius:5px"></i></div><span class="cap"></span></div>`,
  `<div class="card c3"><div class="light"></div><div class="frame"></div><div class="ui phone"><i style="left:36%;top:3%;width:28%;height:2.5%;background:#161616"></i><i style="left:10%;top:12%;width:80%;height:26%;background:#3d63ff;border-radius:8px"></i><i style="left:10%;top:44%;width:70%;height:4%"></i><i style="left:10%;top:52%;width:50%;height:4%"></i><i style="left:10%;top:62%;width:80%;height:9%;border-radius:6px"></i><i style="left:10%;top:85%;width:38%;height:7%;border-radius:999px"></i><i style="right:10%;top:85%;width:38%;height:7%;background:#161616;border-radius:999px"></i></div><span class="cap"></span></div>`,
  `<div class="card c4"><div class="light"></div><div class="frame"></div><div class="ui chat"><i style="left:8%;top:10%;width:52%;height:13%;border-radius:10px 10px 10px 2px"></i><i style="right:8%;top:30%;width:46%;height:13%;background:#161616;border-radius:10px 10px 2px 10px"></i><i style="left:8%;top:50%;width:60%;height:13%;border-radius:10px 10px 10px 2px"></i><i style="right:8%;top:70%;width:30%;height:13%;background:#8781b3;border-radius:10px 10px 2px 10px"></i></div><span class="cap"></span></div>`
+];
+const workArt=[
+ `<div class="card c5"><div class="light"></div><div class="frame"></div><div class="ui chat botui"><i style="left:0;right:0;top:0;height:13%;border-radius:8px 8px 0 0;background:#f3f2ee"></i><i style="left:6%;top:4%;width:6%;height:5%;border-radius:50%;background:#5c8a62"></i><i style="left:15%;top:5%;width:26%;height:3%;background:#161616"></i><i style="left:6%;top:20%;width:50%;height:11%;border-radius:10px 10px 10px 2px"></i><i style="right:6%;top:35%;width:40%;height:11%;background:#161616;border-radius:10px 10px 2px 10px"></i><i style="left:6%;top:50%;width:58%;height:11%;border-radius:10px 10px 10px 2px;background:#dfe9dc"></i><i style="left:6%;top:76%;width:70%;height:12%;border-radius:8px"></i><i style="right:6%;top:76%;width:14%;height:12%;border-radius:8px;background:#5c8a62"></i></div><span class="cap">AI CRM Bot</span></div>`,
+ `<div class="card c6"><div class="light" style="opacity:.4"></div><div class="frame"></div><div class="ui trade"><svg viewBox="0 0 200 120" preserveAspectRatio="none" style="position:absolute;inset:14% 8% 26%;width:84%;height:60%"><polyline fill="none" stroke="#7fd39b" stroke-width="2" points="0,90 20,82 40,86 60,64 80,70 100,48 120,56 140,34 160,40 180,22 200,18"/><polyline fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.5" stroke-dasharray="4 4" points="0,70 200,70"/></svg><i style="left:8%;top:6%;width:30%;height:5%;background:#fff"></i><i style="right:8%;top:6%;width:14%;height:5%;background:#7fd39b"></i><i style="left:8%;bottom:8%;width:26%;height:10%;background:#22352a;border-radius:6px"></i><i style="left:37%;bottom:8%;width:26%;height:10%;background:#22352a;border-radius:6px"></i><i style="left:66%;bottom:8%;width:26%;height:10%;background:#7fd39b;border-radius:6px"></i></div><span class="cap">AI Trade Sport</span></div>`
 ];
 const stackList=['React','Next.js','Flutter','Node.js','Python','1С:Предприятие','Bitrix24','amoCRM','Figma','iOS','Android'];
 const $=id=>document.getElementById(id);
@@ -452,6 +484,7 @@ const apply=l=>{
   $('facts').innerHTML=d.facts.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
   $('svc').innerHTML=d.svc.map(([t,x,tags],i)=>`<article class="svc"><div class="reveal"><h3>${t}</h3><p>${x}</p><ul class="tags">${tags.map(g=>`<li>${g}</li>`).join('')}</ul><a class="more" href="#contact">${d.more} <span aria-hidden="true">→</span></a></div><div class="reveal">${art[i]}</div></article>`).join('');
   document.querySelectorAll('#svc .cap').forEach((c,i)=>c.textContent=d.svc[i][0]);
+  $('works').innerHTML=d.works.map(([t,tag,x,v,lab],i)=>`<article class="work reveal">${workArt[i]}<div class="meta"><span>${tag}</span><span>0${i+1} · ${d.done}</span></div><h3>${t}</h3><p>${x}</p><div class="stat"><b>${v}</b><span>${lab}</span></div></article>`).join('');
   $('fsvc').innerHTML=d.svc.map(s=>`<li><a href="#services">${s[0]}</a></li>`).join('');
   $('ptabs').innerHTML=d.steps.map(([t],i)=>`<button role="tab" type="button">${t}</button>`).join('');
   [...$('ptabs').children].forEach((b,i)=>b.addEventListener('click',()=>{step=i;renderStep()}));
