@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechVision IT шешімдері</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a young studio's landing page, confident and clean
+   IDEA a product launch screen: devices floating in front of an eclipse, like the account's space reels
+   PICTURE layered SVG: laptop with a site, phone with an app, CRM card, all lit by a glowing eclipse ring
+   COLOUR cobalt #1240e0 field, white, near-black ink, sharp lime #c6ff3d accent; night #0a0d18
+   TYPE Space Grotesk 600/700 + Inter
+   LAYOUT laptop: cobalt hero band, title across top, scene full width beneath; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1e,#eef2ff);--soft:light-dark(#4a5170,#a9b2d6);--zone:light-dark(#eef2ff,#121833);--line:light-dark(#d5dcf5,#232c52);--cobalt:#1240e0;--deep:light-dark(#0b2aa6,#081a6e);--lime:#c6ff3d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:10;background:var(--cobalt);color:#fff;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.02em}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.links a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.lime{background:var(--lime);color:#0b0f1e}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.hero{background:var(--cobalt);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,80px)}
+.hero p{font-size:18px;color:#dfe6ff;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.fig{position:relative;height:clamp(300px,42vw,520px);margin-top:28px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:14px;color:#fff}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.lead p{color:var(--soft);font-size:17px}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--zone);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:start}
+.card svg{width:72px;height:72px}
+.card p{color:var(--soft);margin-top:8px}
+.card ul{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.card li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.dark{background:var(--deep);color:#fff}
+.dark .lead p{color:#c9d4ff}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.25)}
+.step{position:relative;padding-right:20px}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--cobalt);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;margin-bottom:18px;position:relative}
+.step:first-child .dot{background:var(--lime);border-color:var(--lime)}
+.dot svg{width:26px;height:26px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:#c9d4ff;font-size:15px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.facts div{border-top:2px solid var(--cobalt);padding-top:14px}
+.facts b{display:block;font:600 19px "Space Grotesk",sans-serif;margin-bottom:6px}
+.facts span{color:var(--soft);font-size:15px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.stack span{padding:8px 14px;border-radius:12px;background:var(--zone);border:1px solid var(--line);font:500 14px Inter,sans-serif}
+.faq{display:grid;gap:10px;max-width:860px}
+details{background:var(--zone);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;font:600 17px "Space Grotesk",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--cobalt);flex:none}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px;color:var(--soft)}
+.contact{background:var(--cobalt);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 64px;align-items:start}
+.contact p.sub{color:#dfe6ff;font-size:17px;margin-top:16px}
+.ways{display:grid;gap:12px;margin-top:28px}
+.ways a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.1);text-decoration:none;min-height:56px}
+.ways a:hover{background:rgba(255,255,255,.18)}
+.ways small{display:block;color:#c9d4ff;font-size:13px}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note{display:none;background:var(--zone);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.note.on{display:block}
+.note .btn{min-height:44px;margin-top:10px;margin-right:8px;background:var(--cobalt);color:#fff}
+footer{background:#070a14;color:#a9b2d6;padding:32px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{transform-origin:50% 50%;transform-box:fill-box;animation:spin 40s linear infinite}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:20px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px;padding:0}.dot{margin:0;grid-row:span 2}.why,.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .top,.lead,.svc{grid-template-columns:minmax(0,1fr)}.links{display:none}nav .wrap{justify-content:space-between}}
+@media(max-width:520px){.card{grid-template-columns:minmax(0,1fr)}.card svg{width:56px;height:56px}.facts,.row2{grid-template-columns:minmax(0,1fr)}.fig{height:300px}}
+.langs{display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.langs button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:999px;padding:0 10px;min-height:38px;min-width:44px;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:#1240e0}
+.langs button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.navcta{min-height:44px}
+.mark{flex:none;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.45)}
+@media(max-width:600px){.fig{height:auto;aspect-ratio:660/500}}
+@media(max-width:760px){.langs{margin-left:auto}}
+@media(max-width:480px){.navcta{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ya" viewBox="154 136 720 720"><rect x="154" y="136" width="720" height="720" rx="150" fill="#1240e0"/><g fill="#fff"><polygon points="213,352 306,352 370,427 404,413 342,510"/><polygon points="465,352 556,352 370,640 277,640"/><polygon points="545,452 627,562 562,562 515,640 425,640"/><polygon points="557,430 605,352 815,640 718,640"/></g></symbol></svg>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg class="mark" width="40" height="40" aria-hidden="true"><use href="#ya"/></svg>
+      TechVision
+    </a>
+    <div class="links">
+      <a href="#services" data-i="n1">Қызметтер</a>
+      <a href="#process" data-i="n2">Жұмыс барысы</a>
+      <a href="#why" data-i="n3">Неге біз</a>
+      <a href="#faq" data-i="n4">Сұрақтар</a>
+    </div>
+    <div class="langs" role="group" aria-label="Тіл / Язык / Language">
+      <button type="button" data-l="kk" aria-pressed="true">ҚАЗ</button>
+      <button type="button" data-l="ru" aria-pressed="false">РУС</button>
+      <button type="button" data-l="en" aria-pressed="false">ENG</button>
+    </div>
+    <a class="btn lime navcta" href="#contact" data-i="start">Жоба бастау</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <h1 data-i="h1">Идеяңызды жұмыс істейтін өнімге айналдырамыз</h1>
+      <div>
+        <p data-i="hp">TechVision — веб-сайттар, мобильді қосымшалар, CRM жүйелері және 1С бойынша IT шешімдер. Бизнесіңізге керек цифрлық құралды нөлден бастап іске қосуға дейін жасаймыз.</p>
+        <div class="cta">
+          <a class="btn lime" href="#contact" data-i="c1">Тегін кеңес алу</a>
+          <a class="btn ghost" href="#services" data-i="c2">Қызметтерді көру</a>
+        </div>
+      </div>
+    </div>
+    <div class="chips"><span class="chip" data-i="ch1">Веб-сайттар мен платформалар</span><span class="chip" data-i="ch2">CRM және 1С</span><span class="chip" data-i="ch3">Мобильді қосымшалар</span><span class="chip" data-i="ch4">Инновациялық жобалар</span></div>
+    <div class="fig">
+      <svg id="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="55%" stop-color="#c6ff3d" stop-opacity=".0"/><stop offset="70%" stop-color="#c6ff3d" stop-opacity=".55"/><stop offset="100%" stop-color="#1240e0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecff"/></linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f33"/><stop offset="1" stop-color="#0b0e1c"/></linearGradient>
+          <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dcf5"/><stop offset="1" stop-color="#8f9bc8"/></linearGradient>
+        </defs>
+        <g id="stars"></g>
+        <circle cx="600" cy="250" r="300" fill="url(#glow)"/>
+        <circle cx="600" cy="250" r="205" fill="#0b2aa6"/>
+        <circle class="ring" cx="600" cy="250" r="232" fill="none" stroke="#c6ff3d" stroke-width="2" stroke-dasharray="4 14" opacity=".8"/>
+        <circle cx="600" cy="250" r="205" fill="none" stroke="#c6ff3d" stroke-width="5"/>
+        <!-- laptop -->
+        <ellipse cx="600" cy="512" rx="340" ry="14" fill="#07163f" opacity=".45"/>
+        <rect x="350" y="190" width="500" height="310" rx="18" fill="url(#body)"/>
+        <rect x="366" y="206" width="468" height="278" rx="8" fill="url(#scr)"/>
+        <rect x="366" y="206" width="468" height="34" rx="8" fill="#1240e0"/>
+        <circle cx="386" cy="223" r="5" fill="#c6ff3d"/><circle cx="402" cy="223" r="5" fill="#fff" opacity=".6"/><circle cx="418" cy="223" r="5" fill="#fff" opacity=".6"/>
+        <rect x="392" y="262" width="210" height="22" rx="4" fill="#0b0f1e"/>
+        <rect x="392" y="294" width="170" height="10" rx="5" fill="#8f9bc8"/>
+        <rect x="392" y="312" width="190" height="10" rx="5" fill="#b9c3e8"/>
+        <rect x="392" y="338" width="110" height="32" rx="16" fill="#1240e0"/>
+        <rect x="628" y="258" width="180" height="118" rx="12" fill="#1240e0"/>
+        <circle cx="718" cy="317" r="36" fill="none" stroke="#c6ff3d" stroke-width="8"/>
+        <circle cx="718" cy="317" r="15" fill="#fff"/>
+        <g id="tiles"></g>
+        <path d="M300 500h600l-30 16H330z" fill="url(#base)"/>
+        <!-- crm card -->
+        <g id="gcrm" transform="translate(150 260)">
+          <rect x="6" y="10" width="230" height="170" rx="18" fill="#07163f" opacity=".35"/>
+          <rect width="230" height="170" rx="18" fill="#fff"/>
+          <text x="20" y="34" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0b0f1e" data-i="crm">CRM · Сатылым</text>
+          <g id="bars"></g>
+          <line x1="20" y1="150" x2="210" y2="150" stroke="#d5dcf5"/>
+        </g>
+        <!-- phone -->
+        <g id="gph" transform="translate(860 170)">
+          <rect x="8" y="14" width="160" height="320" rx="30" fill="#07163f" opacity=".35"/>
+          <rect width="160" height="320" rx="30" fill="url(#body)"/>
+          <rect x="10" y="10" width="140" height="300" rx="22" fill="#fff"/>
+          <rect x="58" y="18" width="44" height="8" rx="4" fill="#0b0f1e"/>
+          <rect x="24" y="42" width="112" height="70" rx="12" fill="#1240e0"/>
+          <circle cx="50" cy="77" r="16" fill="#c6ff3d"/>
+          <rect x="74" y="66" width="50" height="8" rx="4" fill="#fff"/><rect x="74" y="82" width="34" height="8" rx="4" fill="#fff" opacity=".6"/>
+          <g id="list"></g>
+          <rect x="24" y="268" width="112" height="28" rx="14" fill="#0b0f1e"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="lead">
+      <h2 data-i="s_h">Бизнеске керек төрт бағыт</h2>
+      <p data-i="s_p">Әр жобаны сіздің процестеріңізден бастаймыз: не автоматтандыру керек, клиент қайдан келеді, команда немен жұмыс істейді. Сосын соған лайық құрал жасаймыз.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band dark" id="process">
+  <div class="wrap">
+    <div class="lead">
+      <h2 data-i="p_h">Идеядан іске қосуға дейін</h2>
+      <p data-i="p_p">Әр кезеңнің соңында нәтижені көрсетеміз. Сіз процесті бақылайсыз, біз техникалық жағын толық өз мойнымызға аламыз.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap why">
+    <div>
+      <h2 data-i="w_h">Жас команда, заманауи тәсіл</h2>
+      <p style="color:var(--soft);font-size:17px;margin-top:16px" data-i="w_p">Біз жылдам, түсінікті тілде және ашық жұмыс істейміз. Техникалық терминдерсіз түсіндіреміз, мерзімді алдын ала келісеміз.</p>
+      <div class="stack" id="stack"></div>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--zone)">
+  <div class="wrap">
+    <h2 style="margin-bottom:28px" data-i="f_h">Жиі қойылатын сұрақтар</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2 data-i="k_h">Жобаңызды талқылайық</h2>
+      <p class="sub" data-i="k_p">Идеяңызды қысқаша жазыңыз. Сізге хабарласып, тегін кеңес беріп, шамамен баға мен мерзімді айтамыз.</p>
+      <div class="ways">
+        <a href="https://www.instagram.com/techvision_ya/" target="_blank" rel="noopener">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c6ff3d" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#c6ff3d"/></svg>
+          <span>@techvision_ya<small data-i="w1">Instagram, директқа жазыңыз</small></span>
+        </a>
+        <a href="https://www.threads.net/@techvision_ya" target="_blank" rel="noopener">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c6ff3d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 9.5c-.6-1.6-2-2.4-3.6-2.4-2.6 0-4 2-4 4.9s1.4 4.9 4 4.9c2 0 3.6-1.2 3.6-3 0-2.2-2.3-2.7-4-2.4"/></svg>
+          <span>@techvision_ya<small>Threads</small></span>
+        </a>
+        <a href="mailto:yermekbay_a@inbox.ru">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c6ff3d" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span>yermekbay_a@inbox.ru<small data-i="w3">Электронды пошта</small></span>
+        </a>
+        <a href="https://yermekbay.netlify.app" target="_blank" rel="noopener">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c6ff3d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+          <span>yermekbay.netlify.app<small data-i="w4">Портфолио</small></span>
+        </a>
+      </div>
+    </div>
+    <form id="f" name="otinim" method="POST" novalidate>
+      <input type="hidden" name="form-name" value="otinim">
+      <input type="hidden" name="Тіл" id="lng" value="kk">
+      <p hidden><label>Bot <input name="bot-field"></label></p>
+      <div class="row2">
+        <label for="name"><span data-i="l1">Атыңыз</span><input id="name" name="Аты" required autocomplete="name" placeholder="Мысалы, Айгерім" data-ph="ph1"></label>
+        <label for="phone"><span data-i="l2">Телефон немесе Instagram</span><input id="phone" name="Байланыс" required placeholder="+7 7__ ___ __ __"></label>
+      </div>
+      <label for="type"><span data-i="l3">Не керек?</span>
+        <select id="type" name="Қызмет">
+          <option data-i="o1">Веб-сайт немесе платформа</option>
+          <option data-i="o2">CRM жүйесі / 1С</option>
+          <option data-i="o3">Мобильді қосымша</option>
+          <option data-i="o4">Басқа IT жоба</option>
+        </select>
+      </label>
+      <label for="msg"><span data-i="l4">Идеяңызды қысқаша сипаттаңыз</span><textarea id="msg" name="Сипаттама" placeholder="Мысалы: дүкенге онлайн-тапсырыс қабылдайтын сайт керек" data-ph="ph2"></textarea></label>
+      <button class="btn lime" type="submit" data-i="send">Өтінім жіберу</button>
+      <div class="note" id="note" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="color:#fff">
+      <svg class="mark" width="36" height="36" aria-hidden="true"><use href="#ya"/></svg>
+      TechVision
+    </a>
+    <span data-i="ft">IT шешімдер · Веб · CRM · 1С · Мобильді қосымшалар</span>
+    <span>Instagram: <a href="https://www.instagram.com/techvision_ya/" target="_blank" rel="noopener">@techvision_ya</a> · © 2026</span>
+  </div>
+</footer>
+
+<script>
+{
+const T={
+kk:{title:'TechVision IT шешімдері',n1:'Қызметтер',n2:'Жұмыс барысы',n3:'Неге біз',n4:'Сұрақтар',start:'Жоба бастау',
+h1:'Идеяңызды жұмыс істейтін өнімге айналдырамыз',hp:'TechVision — веб-сайттар, мобильді қосымшалар, CRM жүйелері және 1С бойынша IT шешімдер. Бизнесіңізге керек цифрлық құралды нөлден бастап іске қосуға дейін жасаймыз.',
+c1:'Тегін кеңес алу',c2:'Қызметтерді көру',ch1:'Веб-сайттар мен платформалар',ch2:'CRM және 1С',ch3:'Мобильді қосымшалар',ch4:'Инновациялық жобалар',crm:'CRM · Сатылым',
+s_h:'Бизнеске керек төрт бағыт',s_p:'Әр жобаны сіздің процестеріңізден бастаймыз: не автоматтандыру керек, клиент қайдан келеді, команда немен жұмыс істейді. Сосын соған лайық құрал жасаймыз.',
+p_h:'Идеядан іске қосуға дейін',p_p:'Әр кезеңнің соңында нәтижені көрсетеміз. Сіз процесті бақылайсыз, біз техникалық жағын толық өз мойнымызға аламыз.',
+w_h:'Жас команда, заманауи тәсіл',w_p:'Біз жылдам, түсінікті тілде және ашық жұмыс істейміз. Техникалық терминдерсіз түсіндіреміз, мерзімді алдын ала келісеміз.',
+f_h:'Жиі қойылатын сұрақтар',k_h:'Жобаңызды талқылайық',k_p:'Идеяңызды қысқаша жазыңыз. Сізге хабарласып, тегін кеңес беріп, шамамен баға мен мерзімді айтамыз.',
+w1:'Instagram, директқа жазыңыз',w3:'Электронды пошта',w4:'Портфолио',l1:'Атыңыз',l2:'Телефон немесе Instagram',l3:'Не керек?',l4:'Идеяңызды қысқаша сипаттаңыз',
+ph1:'Мысалы, Айгерім',ph2:'Мысалы: дүкенге онлайн-тапсырыс қабылдайтын сайт керек',o1:'Веб-сайт немесе платформа',o2:'CRM жүйесі / 1С',o3:'Мобильді қосымша',o4:'Басқа IT жоба',
+send:'Өтінім жіберу',sending:'Жіберілуде…',need:'Атыңыз бен байланыс дерегіңізді жазыңыз.',ok:n=>`Рақмет, ${n}! Өтініміңіз қабылданды. Жақын арада сізбен хабарласамыз.`,
+err:'Жіберу сәтсіз болды. Қайта көріңіз немесе Instagram @techvision_ya директке жазыңыз.',ft:'IT шешімдер · Веб · CRM · 1С · Мобильді қосымшалар',
+svc:[['Веб-сайттар мен платформалар','Лендинг, корпоративтік сайт, онлайн-дүкен немесе күрделі веб-платформа. Телефонда да, компьютерде де тез әрі әдемі ашылады.',['Лендинг','Онлайн-дүкен','Әкімшілік панель','SEO негіздері']],
+['CRM жүйелері және 1С','Клиенттер, сатылым және қойма бір жерде. 1С бағдарламашысы ретінде баптау, жетілдіру және интеграция жасаймыз.',['CRM енгізу','1С баптау','Интеграция','Есептер']],
+['Мобильді қосымшалар','iOS және Android үшін қосымшалар: тапсырыс, жазылу, бонустар, хабарламалар. Дизайннан бастап дүкенге жариялауға дейін.',['iOS','Android','UI/UX дизайн','Жариялау']],
+['IT ұсыныстар мен инновациялық жобалар','Стартап идеясы бар ма? MVP жасап, тексеріп, өсуге көмектесеміз. Бизнес процесін автоматтандыру жолын ұсынамыз.',['MVP','Автоматтандыру','Чат-боттар','Кеңес']]],
+steps:[['Талдау','Мақсатты, аудиторияны және қажетті функцияларды бірге анықтаймыз.'],['Дизайн','Экрандардың макетін жасап, сізбен келісеміз.'],['Әзірлеу','Код жазамыз, әр апта сайын аралық нәтижені көрсетеміз.'],['Іске қосу','Тестілеп, серверге немесе дүкенге жариялаймыз.'],['Қолдау','Жаңартулар, түзетулер және жаңа мүмкіндіктер.']],
+facts:[['Бір терезе','Сайт, қосымша, CRM — барлығын бір командадан аласыз.'],['Ашық баға','Жұмыс басталмай тұрып баға мен мерзімді жазбаша келісеміз.'],['Мобильді бірінші','Клиенттеріңіздің көбі телефоннан кіреді, біз содан бастаймыз.'],['Үш тілде','Интерфейсті қазақ, орыс және ағылшын тілдерінде жасаймыз.']],
+faq:[['Сайт жасауға қанша уақыт кетеді?','Қарапайым лендинг шамамен 1–2 апта, онлайн-дүкен немесе платформа 4–8 апта. Нақты мерзімді тапсырманы талқылағаннан кейін айтамыз.'],
+['Баға қалай есептеледі?','Баға функциялар көлеміне байланысты. Тегін кеңестен кейін жұмыс тізімі мен бағасы бар ұсыныс жібереміз.'],
+['1С-пен бұрыннан жұмыс істеймін, оны CRM-ге қосуға бола ма?','Иә. 1С пен CRM, сайт немесе қосымша арасында деректер алмасуын баптаймыз, сонда тапсырыстар мен қалдықтар автоматты түрде жаңарады.'],
+['Жоба біткен соң қолдау бересіздер ме?','Иә. Іске қосқаннан кейін түзетулер, жаңартулар және жаңа мүмкіндіктер қосу бойынша қолдау көрсетеміз.'],
+['Менде тек идея бар, техникалық тапсырма жоқ. Не істеймін?','Мәселе жоқ. Талдау кезеңінде техникалық тапсырманы бірге жазамыз.']]},
+ru:{title:'TechVision IT-решения',n1:'Услуги',n2:'Как работаем',n3:'Почему мы',n4:'Вопросы',start:'Начать проект',
+h1:'Превращаем вашу идею в работающий продукт',hp:'TechVision — IT-решения: веб-сайты, мобильные приложения, CRM-системы и 1С. Создаём нужный бизнесу цифровой инструмент с нуля и до запуска.',
+c1:'Бесплатная консультация',c2:'Посмотреть услуги',ch1:'Сайты и платформы',ch2:'CRM и 1С',ch3:'Мобильные приложения',ch4:'Инновационные проекты',crm:'CRM · Продажи',
+s_h:'Четыре направления для бизнеса',s_p:'Каждый проект начинаем с ваших процессов: что автоматизировать, откуда приходят клиенты, с чем работает команда. Затем создаём подходящий инструмент.',
+p_h:'От идеи до запуска',p_p:'В конце каждого этапа показываем результат. Вы контролируете процесс, а техническую часть мы берём на себя полностью.',
+w_h:'Молодая команда, современный подход',w_p:'Работаем быстро, открыто и на понятном языке. Объясняем без сложных терминов, сроки согласуем заранее.',
+f_h:'Частые вопросы',k_h:'Обсудим ваш проект',k_p:'Коротко опишите идею. Мы свяжемся с вами, бесплатно проконсультируем и назовём примерную стоимость и сроки.',
+w1:'Instagram, пишите в директ',w3:'Электронная почта',w4:'Портфолио',l1:'Ваше имя',l2:'Телефон или Instagram',l3:'Что нужно?',l4:'Коротко опишите идею',
+ph1:'Например, Айгерим',ph2:'Например: нужен сайт для онлайн-заказов магазина',o1:'Сайт или платформа',o2:'CRM-система / 1С',o3:'Мобильное приложение',o4:'Другой IT-проект',
+send:'Отправить заявку',sending:'Отправка…',need:'Укажите имя и контакт для связи.',ok:n=>`Спасибо, ${n}! Заявка принята. Мы скоро свяжемся с вами.`,
+err:'Не удалось отправить. Попробуйте ещё раз или напишите в Instagram @techvision_ya.',ft:'IT-решения · Веб · CRM · 1С · Мобильные приложения',
+svc:[['Веб-сайты и платформы','Лендинг, корпоративный сайт, интернет-магазин или сложная веб-платформа. Быстро и красиво открывается и на телефоне, и на компьютере.',['Лендинг','Интернет-магазин','Админ-панель','Основы SEO']],
+['CRM-системы и 1С','Клиенты, продажи и склад в одном месте. Как 1С-программисты настраиваем, дорабатываем и интегрируем.',['Внедрение CRM','Настройка 1С','Интеграции','Отчёты']],
+['Мобильные приложения','Приложения для iOS и Android: заказы, записи, бонусы, уведомления. От дизайна до публикации в сторе.',['iOS','Android','UI/UX дизайн','Публикация']],
+['IT-предложения и инновационные проекты','Есть идея стартапа? Сделаем MVP, проверим и поможем вырасти. Предложим, как автоматизировать бизнес-процессы.',['MVP','Автоматизация','Чат-боты','Консалтинг']]],
+steps:[['Анализ','Вместе определяем цели, аудиторию и нужные функции.'],['Дизайн','Готовим макеты экранов и согласуем с вами.'],['Разработка','Пишем код и каждую неделю показываем промежуточный результат.'],['Запуск','Тестируем и публикуем на сервере или в сторе.'],['Поддержка','Обновления, исправления и новые возможности.']],
+facts:[['Одно окно','Сайт, приложение, CRM — всё от одной команды.'],['Прозрачная цена','Стоимость и сроки фиксируем письменно до начала работ.'],['Сначала мобильная версия','Большинство ваших клиентов заходят с телефона, с этого мы и начинаем.'],['На трёх языках','Делаем интерфейсы на казахском, русском и английском.']],
+faq:[['Сколько времени занимает разработка сайта?','Простой лендинг — примерно 1–2 недели, интернет-магазин или платформа — 4–8 недель. Точный срок назовём после обсуждения задачи.'],
+['Как рассчитывается стоимость?','Цена зависит от объёма функций. После бесплатной консультации пришлём предложение со списком работ и ценой.'],
+['Я уже работаю в 1С. Можно связать её с CRM?','Да. Настроим обмен данными между 1С и CRM, сайтом или приложением, чтобы заказы и остатки обновлялись автоматически.'],
+['Вы поддерживаете проект после запуска?','Да. После запуска помогаем с исправлениями, обновлениями и добавлением новых функций.'],
+['У меня только идея, без техзадания. Что делать?','Ничего страшного. На этапе анализа мы вместе составим техническое задание.']]},
+en:{title:'TechVision IT Solutions',n1:'Services',n2:'Process',n3:'Why us',n4:'FAQ',start:'Start a project',
+h1:'We turn your idea into a working product',hp:'TechVision builds IT solutions: websites, mobile apps, CRM systems and 1C. We create the digital tool your business needs, from scratch to launch.',
+c1:'Get a free consultation',c2:'See services',ch1:'Websites and platforms',ch2:'CRM and 1C',ch3:'Mobile apps',ch4:'Innovative projects',crm:'CRM · Sales',
+s_h:'Four directions for your business',s_p:'Every project starts with your processes: what to automate, where clients come from, what your team works with. Then we build the right tool for it.',
+p_h:'From idea to launch',p_p:'We show results at the end of every stage. You stay in control, and we take care of the technical side completely.',
+w_h:'A young team with a modern approach',w_p:'We work fast, openly and in plain language. No jargon, and deadlines agreed in advance.',
+f_h:'Frequently asked questions',k_h:'Let’s discuss your project',k_p:'Describe your idea in a few words. We’ll get back to you with a free consultation and a rough estimate of cost and timing.',
+w1:'Instagram, send us a DM',w3:'Email',w4:'Portfolio',l1:'Your name',l2:'Phone or Instagram',l3:'What do you need?',l4:'Briefly describe your idea',
+ph1:'e.g. Aigerim',ph2:'e.g. a website that takes online orders for my shop',o1:'Website or platform',o2:'CRM system / 1C',o3:'Mobile app',o4:'Other IT project',
+send:'Send request',sending:'Sending…',need:'Please enter your name and a way to contact you.',ok:n=>`Thank you, ${n}! Your request has been received. We’ll contact you soon.`,
+err:'Sending failed. Please try again or message us on Instagram @techvision_ya.',ft:'IT solutions · Web · CRM · 1C · Mobile apps',
+svc:[['Websites and platforms','Landing pages, company sites, online stores or complex web platforms. Fast and polished on both phone and desktop.',['Landing page','Online store','Admin panel','SEO basics']],
+['CRM systems and 1C','Clients, sales and inventory in one place. As 1C developers we configure, extend and integrate.',['CRM setup','1C configuration','Integrations','Reports']],
+['Mobile apps','iOS and Android apps for orders, bookings, loyalty and notifications. From design to store release.',['iOS','Android','UI/UX design','Publishing']],
+['IT proposals and innovative projects','Have a startup idea? We build an MVP, test it and help it grow. We also suggest ways to automate your business processes.',['MVP','Automation','Chatbots','Consulting']]],
+steps:[['Discovery','Together we define goals, audience and the features you need.'],['Design','We draft the screens and agree them with you.'],['Development','We write the code and show progress every week.'],['Launch','We test and publish to the server or app store.'],['Support','Updates, fixes and new features.']],
+facts:[['One team','Website, app, CRM: everything from one team.'],['Clear pricing','Price and timeline agreed in writing before work starts.'],['Mobile first','Most of your clients come from a phone, so that is where we start.'],['Three languages','We build interfaces in Kazakh, Russian and English.']],
+faq:[['How long does it take to build a website?','A simple landing page takes about 1–2 weeks; an online store or platform about 4–8 weeks. We give an exact timeline after discussing the task.'],
+['How is the price calculated?','It depends on the scope of features. After a free consultation we send a proposal with the list of work and the price.'],
+['I already use 1C. Can it be connected to a CRM?','Yes. We set up data exchange between 1C and a CRM, website or app so orders and stock update automatically.'],
+['Do you support the project after launch?','Yes. After launch we help with fixes, updates and new features.'],
+['I only have an idea, no technical spec. What should I do?','No problem. We write the technical specification together during discovery.']]}
+};
+const ic={
+  web:'<rect x="8" y="14" width="56" height="42" rx="8" fill="#1240e0"/><rect x="8" y="14" width="56" height="10" rx="5" fill="#0b2aa6"/><rect x="16" y="32" width="24" height="6" rx="3" fill="#fff"/><rect x="16" y="42" width="16" height="6" rx="3" fill="#c6ff3d"/><circle cx="52" cy="42" r="7" fill="#fff"/>',
+  crm:'<rect x="8" y="10" width="56" height="52" rx="10" fill="#1240e0"/><rect x="18" y="38" width="8" height="16" rx="2" fill="#fff"/><rect x="32" y="28" width="8" height="26" rx="2" fill="#fff"/><rect x="46" y="20" width="8" height="34" rx="2" fill="#c6ff3d"/>',
+  app:'<rect x="20" y="6" width="32" height="60" rx="9" fill="#0b0f1e"/><rect x="24" y="12" width="24" height="48" rx="5" fill="#1240e0"/><circle cx="36" cy="28" r="7" fill="#c6ff3d"/><rect x="28" y="42" width="16" height="4" rx="2" fill="#fff"/><rect x="28" y="50" width="10" height="4" rx="2" fill="#fff"/>',
+  idea:'<circle cx="36" cy="30" r="20" fill="#1240e0"/><circle cx="36" cy="30" r="20" fill="none" stroke="#c6ff3d" stroke-width="4" stroke-dasharray="6 6"/><rect x="28" y="52" width="16" height="10" rx="3" fill="#0b0f1e"/><circle cx="36" cy="30" r="7" fill="#fff"/>'
+};
+const icKeys=['web','crm','app','idea'];
+const stepIc=['<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>','<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/>','<path d="M8 8l-5 4 5 4M16 8l5 4-5 4"/>','<path d="M12 3c4 3 5 8 3 13H9C7 11 8 6 12 3z"/><path d="M9 16l-2 5 5-2M15 16l2 5-5-2"/>','<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/>'];
+const $=id=>document.getElementById(id);
+let L='kk';
+const apply=l=>{
+  L=T[l]?l:'kk';const d=T[L];
+  document.documentElement.lang=L;document.title=d.title;$('lng').value=L;
+  document.querySelectorAll('[data-i]').forEach(el=>{if(typeof d[el.dataset.i]==='string')el.textContent=d[el.dataset.i]});
+  document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=d[el.dataset.ph]});
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('svc').innerHTML=d.svc.map(([t,x,tags],i)=>`<article class="card"><svg viewBox="0 0 72 72" aria-hidden="true">${ic[icKeys[i]]}</svg><div><h3>${t}</h3><p>${x}</p><ul>${tags.map(g=>`<li>${g}</li>`).join('')}</ul></div></article>`).join('');
+  $('steps').innerHTML=d.steps.map(([t,x],i)=>`<div class="step"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="${i?'#fff':'#0b0f1e'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${stepIc[i]}</svg></div><h3>${t}</h3><p>${x}</p></div>`).join('');
+  $('facts').innerHTML=d.facts.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('faqs').innerHTML=d.faq.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+  $('note').className='note';
+  try{localStorage.setItem('tv-lang',L)}catch(_){}
+};
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
+$('stack').innerHTML=['React','Next.js','Flutter','Node.js','Python','1С:Предприятие','Bitrix24','amoCRM','Figma'].map(x=>`<span>${x}</span>`).join('');
+
+let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+let stars='';for(let i=0;i<70;i++){stars+=`<circle cx="${(rnd()*1200).toFixed(0)}" cy="${(rnd()*480).toFixed(0)}" r="${(rnd()*1.8+.4).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`}
+$('stars').innerHTML=stars;
+$('bars').innerHTML=[42,64,50,88,72,104].map((h,i)=>`<rect x="${24+i*31}" y="${150-h}" width="20" height="${h}" rx="4" fill="${i===5?'#c6ff3d':'#1240e0'}" opacity="${i===5?1:.35+i*.12}"/>`).join('');
+$('list').innerHTML=[0,1,2,3].map(i=>`<rect x="24" y="${126+i*34}" width="112" height="26" rx="8" fill="#eef2ff"/><circle cx="38" cy="${139+i*34}" r="6" fill="${i===0?'#c6ff3d':'#1240e0'}"/><rect x="52" y="${135+i*34}" width="${70-i*8}" height="7" rx="3.5" fill="#8f9bc8"/>`).join('');
+$('tiles').innerHTML=[0,1,2].map(i=>`<rect x="${392+i*148}" y="396" width="132" height="70" rx="10" fill="#eef2ff"/><rect x="${406+i*148}" y="410" width="30" height="30" rx="8" fill="${i===1?'#c6ff3d':'#1240e0'}"/><rect x="${406+i*148}" y="448" width="90" height="7" rx="3.5" fill="#8f9bc8"/>`).join('');
+
+const sc=$('scene'),mq=matchMedia('(max-width:600px)');
+const fit=()=>{const m=mq.matches;sc.setAttribute('viewBox',m?'270 30 660 500':'0 0 1200 520');$('gcrm').setAttribute('transform',m?'translate(282 322) scale(.85)':'translate(150 260)');$('gph').setAttribute('transform',m?'translate(728 196) scale(.95)':'translate(860 170)')};
+mq.addEventListener('change',fit);fit();
+let saved=null;try{saved=localStorage.getItem('tv-lang')}catch(_){}
+const nav=(navigator.language||'').slice(0,2);
+apply(saved||(nav==='ru'?'ru':nav==='en'?'en':'kk'));
+
+const f=$('f'),note=$('note'),btn=f.querySelector('button[type=submit]');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=T[L],n=$('name').value.trim(),p=$('phone').value.trim();
+  if(!n||!p){note.className='note on';note.textContent=d.need;$(n?'phone':'name').focus();return}
+  const fd=new FormData(f),lines=[];
+  for(const [k,v] of fd){if(k==='form-name'||k==='bot-field'||!String(v).trim())continue;lines.push(k+': '+v)}
+  location.href='mailto:yermekbay_a@inbox.ru?subject='+encodeURIComponent('TechVision өтінім: '+n)+'&body='+encodeURIComponent(lines.join('\n'));
+  note.className='note on';note.textContent=d.ok(n);
+});
+}
+</script>
+</body>
+</html>
